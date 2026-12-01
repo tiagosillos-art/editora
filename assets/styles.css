@@ -39,5 +39,5 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--soft);fo
 .catalog-collection-link{margin-top:22px}
 @media(max-width:740px){.collection-entry,.collection-intro{grid-template-columns:1fr}.collection-hero-cover{max-width:160px}.collection-section .cover-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.collection-entry .book-card h3{font-size:1rem}}
-.brand::before{content:"";width:2rem;height:2rem;flex:none;background:url("/assets/logo-editora-lago-corumba.png") center/contain no-repeat}
-@media(max-width:420px){.brand{gap:.35rem;font-size:.92rem}.brand::before{width:1.5rem;height:1.5rem}}
+.brand::before{content:"";width:3.5rem;height:3.5rem;flex:none;background:url("/assets/logo-editora-lago-corumba.png") center/contain no-repeat}
+@media(max-width:420px){.brand{gap:.35rem;font-size:.92rem;line-height:1.12;white-space:normal}}
