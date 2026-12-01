@@ -5,7 +5,7 @@ import json, re, html
 ROOT=Path(__file__).resolve().parent.parent
 BASE='https://tiagosillos.art.br'
 INSTAGRAM='https://www.instagram.com/tiagosillos.art/'
-SITE='Tiago Sillos Art'
+SITE='Editora Lago Corumbá'
 EDITOR='Tiago Sillos Padovani'
 ASSOCIATE_TAG='tiagosillosar-20'
 GA_MEASUREMENT_ID='G-EYGB2RVCFD'
@@ -292,9 +292,14 @@ xml.append('</urlset>')
 (ROOT/'sitemap.xml').write_text('\n'.join(xml)+'\n',encoding='utf-8')
 (ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n',encoding='utf-8')
 
-(ROOT/'editora').mkdir(exist_ok=True)
-(ROOT/'editora/index.html').write_text('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://tiagosillos.art.br/"><meta http-equiv="refresh" content="0;url=/"><title>Tiago Sillos Art</title><script>location.replace(\'/\');</script></head><body><p><a href="/">Ir para Tiago Sillos Art</a></p></body></html>',encoding='utf-8')
-
-(ROOT/'site_links').mkdir(exist_ok=True)
-(ROOT/'site_links/index.html').write_text('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://tiagosillos.art.br/"><meta http-equiv="refresh" content="0;url=/"><title>Tiago Sillos Art</title><script>location.replace(\'/\');</script></head><body><p><a href="/">Ir para Tiago Sillos Art</a></p></body></html>',encoding='utf-8')
+redirect = (
+    '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
+    '<meta name="robots" content="noindex,follow">'
+    f'<link rel="canonical" href="{BASE}/"><meta http-equiv="refresh" content="0;url=/">'
+    f'<title>{SITE}</title><script>location.replace(\'/\');</script></head>'
+    f'<body><p><a href="/">Ir para {SITE}</a></p></body></html>'
+)
+for path in ('editora', 'site_links'):
+    (ROOT/path).mkdir(exist_ok=True)
+    (ROOT/path/'index.html').write_text(redirect, encoding='utf-8')
 print(f'SEO e links de compra aplicados em {len(pages)} páginas.')
