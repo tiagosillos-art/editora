@@ -99,13 +99,40 @@
   document.body.append(canvas);
   let w, h, flakes, frame = 0, last = 0;
   const random = (a,b) => a + Math.random() * (b-a);
+  // Each crystal has sixfold symmetry with independently randomized branching.
+  function crystal() {
+    const shape = new Path2D();
+    const branches = Math.random() < .55 ? 2 : 3;
+    const levels = Array.from({length:branches}, (_,i) => ({
+      at: .33 + i * (.49 / branches) + random(-.04,.04),
+      length: random(.17,.34), angle: random(.55,1.02)
+    }));
+    const hub = Math.random() < .4;
+    for(let i=0;i<6;i++) {
+      const a=i*Math.PI/3;
+      const x=Math.cos(a),y=Math.sin(a);
+      shape.moveTo(0,0); shape.lineTo(x,y);
+      for(const b of levels) {
+        for(const side of [-1,1]) {
+          const t=a+side*b.angle;
+          shape.moveTo(x*b.at,y*b.at);
+          shape.lineTo(x*b.at+Math.cos(t)*b.length,y*b.at+Math.sin(t)*b.length);
+        }
+      }
+      if(hub) {
+        shape.moveTo(x*.22,y*.22);
+        shape.lineTo(Math.cos(a+Math.PI/3)*.22,Math.sin(a+Math.PI/3)*.22);
+      }
+    }
+    return shape;
+  }
   function resize() {
     w = innerWidth; h = innerHeight;
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
     flakes = Array.from({length: Math.min(w < 650 ? 32 : 76, Math.max(20, Math.round(w/19)))}, () => ({
-      x:random(0,w),y:random(0,h),r:random(1.4,3.8),speed:random(20,48),drift:random(-9,12),phase:random(0,Math.PI*2),alpha:random(.45,.9)
+      x:random(0,w),y:random(0,h),r:random(4,11),speed:random(20,48),drift:random(-9,12),phase:random(0,Math.PI*2),alpha:random(.55,.95),shape:crystal(),rotation:random(0,Math.PI*2),spin:random(-.4,.4)
     }));
   }
   function draw(now) {
@@ -115,13 +142,20 @@
     for (const p of flakes) {
       p.y += p.speed*dt;
       p.x += (p.drift + Math.sin(now*.001+p.phase)*12)*dt;
-      if (p.y > h+8) {p.y=-8;p.x=random(0,w);}
-      if (p.x < -8) p.x=w+8;
-      if (p.x > w+8) p.x=-8;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle="rgba(255,255,255,"+p.alpha+")";
-      ctx.strokeStyle="rgba(98,117,139,.35)";ctx.lineWidth=.65;
-      ctx.fill();ctx.stroke();
+      if (p.y > h+14) {p.y=-14;p.x=random(0,w);p.shape=crystal();}
+      if (p.x < -14) p.x=w+14;
+      if (p.x > w+14) p.x=-14;
+      p.rotation += p.spin*dt;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rotation);
+      ctx.scale(p.r,p.r);
+      ctx.lineCap="round";ctx.lineJoin="round";
+      ctx.strokeStyle="rgba(92,106,124,"+(p.alpha*.30)+")";
+      ctx.lineWidth=2.0/p.r;ctx.stroke(p.shape);
+      ctx.strokeStyle="rgba(255,255,255,"+p.alpha+")";
+      ctx.lineWidth=1.15/p.r;ctx.stroke(p.shape);
+      ctx.restore();
     }
     frame = requestAnimationFrame(draw);
   }
