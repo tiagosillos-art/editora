@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tiagosillos.art.br/sitemap.xml
+Sitemap: https://editoralagocorumba.com.br/sitemap.xml

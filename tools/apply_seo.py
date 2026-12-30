@@ -3,7 +3,7 @@ from bs4 import BeautifulSoup
 import json, re, html
 
 ROOT=Path(__file__).resolve().parent.parent
-BASE='https://tiagosillos.art.br'
+BASE='https://editoralagocorumba.com.br'
 INSTAGRAM='https://www.instagram.com/tiagosillos.art/'
 SITE='Editora Lago Corumbá'
 EDITOR='Tiago Sillos Padovani'

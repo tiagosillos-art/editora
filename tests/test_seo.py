@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = 'https://tiagosillos.art.br'
+BASE = 'https://editoralagocorumba.com.br'
 
 
 class SeoGenerationTests(unittest.TestCase):
