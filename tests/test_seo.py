@@ -1,121 +1,93 @@
+from html.parser import HTMLParser
 from pathlib import Path
-import hashlib
-import json
-import shutil
-import subprocess
-import sys
-import tempfile
+from urllib.parse import parse_qs, unquote, urlsplit
+from xml.etree import ElementTree
 import unittest
-from urllib.parse import urlsplit
-import xml.etree.ElementTree as ET
-
-from bs4 import BeautifulSoup
 
 
-ROOT = Path(__file__).resolve().parent.parent
-BASE = 'https://editoralagocorumba.com.br'
+ROOT = Path(__file__).resolve().parents[1]
+DOMAIN = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
+BASE = f"https://{DOMAIN}"
 
 
-class SeoGenerationTests(unittest.TestCase):
-    def test_sitemap_and_catalog_remain_consistent_after_regeneration(self):
-        with tempfile.TemporaryDirectory(prefix='seo-check-') as temp:
-            site = Path(temp) / 'site'
-            shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns('.git', '__pycache__', '_arquivo-webgl', 'relatório', '.catalogo-deps'))
-            archived = site / '_arquivo-webgl' / 'index.html'
-            archived.parent.mkdir()
-            archived.write_text('<html><head><title>WebGL antigo</title></head><body></body></html>', encoding='utf-8')
-            archived_content = archived.read_bytes()
-            # Uma exclusão editorial e um redirecionamento não podem virar indexáveis.
-            for slug, directive in [('private', '<meta name="robots" content="noindex,follow">'),
-                                    ('redirect', '<meta http-equiv="refresh" content="0;url=/">')]:
-                page = site / slug / 'index.html'
-                page.parent.mkdir()
-                page.write_text(f'<html><head><title>Fixture</title>{directive}</head><body></body></html>', encoding='utf-8')
+class Document(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.links = []
+        self.ids = set()
+        self.canonicals = []
+        self.promotions = []
+        self.robots = []
+        self.feed(path.read_text(encoding="utf-8"))
 
-            def generate():
-                subprocess.run([sys.executable, str(site / 'tools' / 'apply_seo.py')],
-                               cwd=temp, check=True, capture_output=True)
-
-            def snapshot():
-                return {p.relative_to(site).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-                        for p in site.rglob('*') if p.is_file()}
-
-            generate()
-            first = snapshot()
-            generate()
-            self.assertEqual(first, snapshot(), 'Reaplicar o SEO precisa ser idempotente')
-            self.assertEqual(archived_content, archived.read_bytes(), 'O arquivo WebGL deve permanecer intacto')
-
-            urls = [loc.text for loc in ET.parse(site / 'sitemap.xml').findall('.//{*}loc')]
-            self.assertEqual(len(urls), len(set(urls)))
-            for prefix in ('/editora/', '/site_links/', '/experimentos/', '/private/', '/redirect/', '/_arquivo-webgl/'):
-                self.assertFalse(any(urlsplit(url).path.startswith(prefix) for url in urls), prefix)
-            self.assertIn(BASE + '/', urls)
-            for url in urls:
-                parsed = urlsplit(url)
-                self.assertEqual(parsed.scheme + '://' + parsed.netloc, BASE)
-                page = site / parsed.path.lstrip('/') / 'index.html'
-                self.assertTrue(page.is_file(), url)
-                soup = BeautifulSoup(page.read_text(encoding='utf-8'), 'html.parser')
-                self.assertEqual([tag['href'] for tag in soup.select('link[rel="canonical"]')], [url])
-                for tag in soup.select('meta[name="robots"], meta[name="googlebot"]'):
-                    self.assertNotIn('noindex', tag.get('content', '').lower(), url)
-                self.assertIsNone(soup.find('meta', attrs={'http-equiv': 'refresh'}), url)
-
-            experiment = BeautifulSoup((site / 'experimentos/bubble-fluid-v1/index.html').read_text(encoding='utf-8'), 'html.parser')
-            self.assertIn('noindex', experiment.select_one('meta[name="robots"]')['content'])
-            catalog = BeautifulSoup((site / 'catalogo/index.html').read_text(encoding='utf-8'), 'html.parser')
-            cards = [a['href'] for a in catalog.select('.cover-grid a.book-card')]
-            self.assertEqual(len(cards), len(set(cards)))
-            for page in (site / 'livros').glob('*/index.html'):
-                url = f'/livros/{page.parent.name}/'
-                self.assertIn(url, cards, 'Livro sem link no catálogo: ' + url)
-                self.assertIn(BASE + url, urls)
-
-            books = json.loads((site / 'data/livros.json').read_text(encoding='utf-8'))
-            self.assertEqual(len(books), len({book['slug'] for book in books}))
-            collection_url = '/colecoes/biblioteca-franciscana/'
-            self.assertIn(BASE + collection_url, urls)
-            home = BeautifulSoup((site / 'index.html').read_text(encoding='utf-8'), 'html.parser')
-            self.assertIsNotNone(home.select_one(f'.hero a[href="{collection_url}"]'))
-            self.assertIsNotNone(catalog.select_one(f'a[href="{collection_url}"]'))
-            collection = BeautifulSoup((site / collection_url.lstrip('/') / 'index.html').read_text(encoding='utf-8'), 'html.parser')
-            groups = collection.select('.cover-grid[data-series]')
-            self.assertEqual([grid.find_parent('section')['id'] for grid in groups], ['fontes', 'sabatier', 'thode'])
-            for grid in groups:
-                entries = sorted((book for book in books if book.get('series') == grid['data-series']),
-                                 key=lambda book: book.get('volume') or 0)
-                self.assertTrue(entries, grid['data-series'])
-                self.assertEqual([card['href'] for card in grid.select('.book-card')],
-                                 [f"/livros/{book['slug']}/" for book in entries])
-
-            legenda = '/livros/legenda-maior-com-os-28-afrescos-de-giotto/'
-            thode = [card['href'] for card in collection.select('#thode .book-card')]
-            art_page = site / 'colecoes/biblioteca-arte-estetica-moderna/index.html'
-            art = BeautifulSoup(art_page.read_text(encoding='utf-8'), 'html.parser')
-            self.assertEqual([card['href'] for card in art.select('#arte-medieval .book-card')], [legenda, *thode])
-            for href in [legenda, *thode]:
-                self.assertIsNotNone(catalog.select_one(f'.book-card[href="{href}"][data-category~="arte"]'))
-            self.assertIsNotNone(catalog.select_one(f'.book-card[href="{legenda}"][data-category~="literatura"]'))
-
-            print_cards = {card['href'] for card in catalog.select('.book-card[data-impresso]')}
-            self.assertEqual(print_cards, {f"/livros/{book['slug']}/" for book in books if book.get('print_br')})
-            for book in books:
-                path = site / 'livros' / book['slug'] / 'index.html'
-                if not path.is_file():
-                    continue
-                cover = site / book['cover'].lstrip('/')
-                self.assertTrue(cover.is_file(), book['slug'])
-                if cover.suffix.lower() in {'.jpg', '.jpeg'}:
-                    with cover.open('rb') as image:
-                        self.assertEqual(image.read(3), b'\xff\xd8\xff', f'Capa JPEG inválida: {book["slug"]}')
-                page = BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')
-                if edition := book.get('print_br'):
-                    self.assertEqual([link['href'] for link in page.select('.print-edition a')], [edition['url']])
-                if play := book.get('play'):
-                    self.assertEqual([link['href'] for link in page.select('.stores .play')], [play])
-                    self.assertIsNone(page.select_one('.stores .amazon'))
+    def handle_starttag(self, tag, attributes):
+        values = dict(attributes)
+        for name in ("href", "src"):
+            if values.get(name):
+                self.links.append(values[name])
+        if identifier := values.get("id"):
+            self.ids.add(identifier)
+        if tag == "link" and values.get("rel") == "canonical":
+            self.canonicals.append(values["href"])
+        if tag == "meta" and values.get("name") == "robots":
+            self.robots.append(values["content"])
+        if tag == "a" and "promo-slide" in values.get("class", "").split():
+            self.promotions.append(values)
 
 
-if __name__ == '__main__':
+class PublishedSiteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.home = Document(ROOT / "index.html")
+        cls.books = {f"/livros/{p.parent.name}/": Document(p)
+                     for p in ROOT.glob("livros/*/index.html")}
+
+    def test_library_has_an_indexable_page_for_each_book(self):
+        sitemap = ElementTree.parse(ROOT / "sitemap.xml")
+        urls = [entry.text for entry in sitemap.findall(".//{*}loc")]
+        self.assertEqual(len(urls), len(set(urls)))
+        self.assertIn(BASE + "/", urls)
+        self.assertEqual(self.home.canonicals, [BASE + "/"])
+        linked_books = {link for link in self.home.links if link.startswith("/livros/")}
+        self.assertEqual(linked_books, set(self.books))
+        for route, book in self.books.items():
+            with self.subTest(route=route):
+                self.assertIn(BASE + route, urls)
+                self.assertEqual(book.canonicals, [BASE + route])
+                self.assertFalse(any("noindex" in flags for flags in book.robots))
+
+    def test_preview_layout_has_no_links_back_to_old_site(self):
+        legacy = {"tiagosillos.art.br", "www.tiagosillos.art.br", "tiagosillos-art.github.io"}
+        for route, document in {"/": self.home, **self.books}.items():
+            for ref in document.links:
+                url = urlsplit(ref)
+                with self.subTest(route=route, ref=ref):
+                    self.assertNotIn(url.netloc, legacy)
+                    if url.netloc and url.netloc != DOMAIN:
+                        continue
+                    if url.path.startswith("/") or not url.path:
+                        path = ROOT / unquote((url.path or route).lstrip("/"))
+                    else:
+                        path = ROOT / route.lstrip("/") / unquote(url.path)
+                    if path.is_dir():
+                        path /= "index.html"
+                    self.assertTrue(path.is_file())
+                    if url.fragment:
+                        self.assertIn(unquote(url.fragment), Document(path).ids)
+
+    def test_carousel_keeps_distinct_affiliate_links(self):
+        promotions = Document(ROOT / "vitrine.js").promotions
+        self.assertEqual(len(promotions), 8)
+        for page in [self.home, *self.books.values()]:
+            self.assertTrue(any(ref.endswith("vitrine.js") for ref in page.links))
+        self.assertEqual(sum("hidden" not in ad for ad in promotions), 1)
+        self.assertEqual(len({urlsplit(ad["href"]).path for ad in promotions}), len(promotions))
+        for ad in promotions:
+            url = urlsplit(ad["href"])
+            self.assertEqual(url.netloc, "www.amazon.com.br")
+            self.assertEqual(parse_qs(url.query)["tag"], ["tiagosillosar-20"])
+            self.assertIn("sponsored", ad["rel"].split())
+
+
+if __name__ == "__main__":
     unittest.main()

@@ -1,77 +1,1154 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://editoralagocorumba.com.br/">
+  <link rel="icon" href="/favicon.ico">
+  <meta name="description" content="Explore os livros da Editora Lago Corumbá por assunto, coleção, título ou autor.">
+  <title>Biblioteca | Editora Lago Corumbá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="biblioteca.css">
+  <script src="vitrine.js" defer></script>
+  <script src="estante.js" defer></script>
+  <script src="biblioteca.js" defer></script>
+  <script src="movimento.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#assuntos">Pular para os assuntos</a>
+  <header class="site-header">
+    <div class="bar wrap">
+      <a class="brand" href="/"><img src="logo-editora-lago-corumba.png" alt="" width="38" height="38"><span>Editora Lago Corumbá</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#assuntos">Assuntos</a>
+        <a href="#colecoes">Coleções</a>
+        <a href="#estantes">Catálogo</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
 
-<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Editora Lago Corumbá | Arte abstrata, estética e vanguardas modernas</title><meta content="Edições brasileiras de textos fundamentais sobre arte abstrata, estética, Bauhaus, De Stijl e vanguardas modernas." name="description"/><link href="/favicon.ico" rel="icon"/><link href="/assets/styles.css?v=5" rel="stylesheet"/><link href="/assets/home.css?v=1" rel="stylesheet"/><script defer="" src="/assets/estante.js?v=1"></script><script defer="" src="/assets/movimento.js?v=1"></script><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-EYGB2RVCFD"></script><script>window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-EYGB2RVCFD');
+    <section class="hero hero-shelf" aria-labelledby="page-title">
+      <div class="hero-main">
+        <img class="shelf-backdrop" src="fundo-estante-cobalto.webp" width="1440" height="960" alt="" fetchpriority="high">
+        <div class="hero-grid wrap">
+        <div class="hero-copy">
+          <h1 id="page-title"><span class="title-line">Biblioteca</span><span class="title-line">Lago Corumbá</span></h1>
+          <p>Clássicos, traduções e obras autorais da Editora Lago Corumbá.</p>
+          <form class="opening-search" id="opening-search" role="search" aria-label="Buscar no catálogo" hidden>
+            <label for="opening-query">O que você quer ler?</label>
+            <div>
+              <input id="opening-query" type="search" placeholder="Título, autor ou assunto" autocomplete="off">
+              <button type="submit">Buscar <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+          <div class="hero-actions">
+            <a class="subject-link" href="#assuntos">Explorar assuntos <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#estantes" data-topic="todos">Ver catálogo completo</a>
+          </div>
+        </div>
+        <div class="hero-display" role="region" aria-label="Estante de destaques">
+            <div class="shelf-stage"><a class="shelf-book" data-slot="0" href="/livros/o-conde-de-monte-cristo-volume-i/"><img src="capas/o-conde-de-monte-cristo-volume-i.jpg" alt="O Conde de Monte Cristo, Volume I" fetchpriority="high"></a><a class="shelf-book" data-slot="1" href="/livros/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-1/" inert><img src="capas/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-1.jpg?v=20261223" alt="As Invenções, Pesquisas e Escritos de Nikola Tesla — Volume 1"></a><a class="shelf-book" data-slot="2" href="/livros/ponto-e-linha-sobre-o-plano/" inert><img src="capas/ponto-e-linha-sobre-o-plano.jpg?v=20261229" alt="Ponto e Linha sobre o Plano"></a><a class="shelf-book" data-slot="-2" href="/livros/a-chave-para-a-teosofia/" inert><img src="capas/a-chave-para-a-teosofia.jpg" alt="A Chave para a Teosofia"></a><a class="shelf-book" data-slot="-1" href="/livros/do-infinito-do-universo-e-dos-mundos/" inert><img src="capas/do-infinito-do-universo-e-dos-mundos.jpg" alt="Do Infinito, do Universo e dos Mundos"></a></div>
+        </div>
+        </div>
+      </div>
+      <div class="shelf-footer wrap">
+        <p class="shelf-title">O Conde de Monte Cristo, Volume I</p>
+        <div class="shelf-controls" role="group" aria-label="Controles da estante" hidden>
+          <button type="button" data-shelf-prev aria-label="Destaque anterior" title="Destaque anterior"></button>
+          <button type="button" data-shelf-toggle data-rotation="on" aria-label="Pausar estante" title="Pausar estante"></button>
+          <button type="button" data-shelf-next aria-label="Próximo destaque" title="Próximo destaque"></button>
+        </div>
+        <span class="shelf-status visually-hidden" aria-live="polite"></span>
+      </div>
+    </section>
 
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('a[href*="amazon."]').forEach(function(a) {
-    a.addEventListener('click', function() {
-      gtag('event', 'amazon_click', {
-        link_url: a.href,
-        link_text: (a.textContent || '').trim(),
-        page_path: location.pathname
-      });
-    });
-  });
-});</script><link href="https://editoralagocorumba.com.br/" rel="canonical"/><meta content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" name="robots"/><meta content="Tiago Sillos Padovani" name="author"/><meta content="pt_BR" property="og:locale"/><meta content="Editora Lago Corumbá" property="og:site_name"/><meta content="website" property="og:type"/><meta content="Editora Lago Corumbá | Arte abstrata, estética e vanguardas modernas" property="og:title"/><meta content="Edições brasileiras de textos fundamentais sobre arte abstrata, estética, Bauhaus, De Stijl e vanguardas modernas." property="og:description"/><meta content="https://editoralagocorumba.com.br/" property="og:url"/><meta content="https://editoralagocorumba.com.br/assets/capas/ponto-e-linha-sobre-o-plano.jpg" property="og:image"/><meta content="Editora Lago Corumbá" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Editora Lago Corumbá | Arte abstrata, estética e vanguardas modernas" name="twitter:title"/><meta content="Edições brasileiras de textos fundamentais sobre arte abstrata, estética, Bauhaus, De Stijl e vanguardas modernas." name="twitter:description"/><meta content="https://editoralagocorumba.com.br/assets/capas/ponto-e-linha-sobre-o-plano.jpg" name="twitter:image"/><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://editoralagocorumba.com.br/#organization","name":"Editora Lago Corumbá","url":"https://editoralagocorumba.com.br/","sameAs":["https://www.instagram.com/tiagosillos.art/"],"founder":{"@type":"Person","name":"Tiago Sillos Padovani","url":"https://editoralagocorumba.com.br/sobre/"}},{"@type":"WebSite","@id":"https://editoralagocorumba.com.br/#website","url":"https://editoralagocorumba.com.br/","name":"Editora Lago Corumbá","inLanguage":"pt-BR","publisher":{"@id":"https://editoralagocorumba.com.br/#organization"}},{"@type":"WebPage","@id":"https://editoralagocorumba.com.br/#webpage","url":"https://editoralagocorumba.com.br/","name":"Editora Lago Corumbá | Arte abstrata, estética e vanguardas modernas","description":"Edições brasileiras de textos fundamentais sobre arte abstrata, estética, Bauhaus, De Stijl e vanguardas modernas.","isPartOf":{"@id":"https://editoralagocorumba.com.br/#website"},"about":{"@id":"https://editoralagocorumba.com.br/#organization"},"inLanguage":"pt-BR"}]}</script></head><body><header><div class="wrap nav"><a class="brand" href="/"><strong>Editora Lago Corumbá</strong></a><nav aria-label="Navegação principal" class="navlinks"><a href="/">Início</a><a href="/catalogo/">Catálogo</a><a href="/colecoes/biblioteca-arte-estetica-moderna/">Biblioteca de Arte</a><a href="/sobre/">Sobre</a></nav><a class="artlink" href="https://www.instagram.com/tiagosillos.art/" rel="noopener noreferrer" target="_blank">Instagram</a></div></header>
-<main id="inicio"><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Editora independente</div><h1><span class="title-line">Arte, livros</span> <span class="title-line">e traduções.</span></h1><p class="lead">A Editora Lago Corumbá publica em português brasileiro textos de referência sobre arte abstrata, estética e vanguardas modernas, além de obras de filosofia, literatura e outros temas.</p><div class="actions"><a class="btn primary" href="/catalogo/#livros">Todos os livros</a><a class="btn" href="#livros">Ver destaques ↓</a><a class="btn" href="/catalogo/?formato=impresso#livros">Impressos no Brasil</a><a class="btn" href="/colecoes/biblioteca-franciscana/">Biblioteca Franciscana</a><a class="btn" href="/colecoes/joana-darc/">Joana d’Arc</a></div><nav aria-labelledby="explorar-temas" class="theme-nav"><h2 id="explorar-temas">Livros por tema</h2><ul class="theme-links"><li><a href="/catalogo/?tema=arte#livros">Arte e estética</a></li><li><a href="/catalogo/?tema=filosofia#livros">Filosofia</a></li><li><a href="/catalogo/?tema=literatura#livros">Literatura</a></li><li><a href="/catalogo/?tema=teosofia#livros">Teosofia</a></li><li><a href="/catalogo/?tema=psicologia#livros">Psicologia</a></li><li><a href="/catalogo/?tema=sonhos#livros">Sonhos</a></li><li><a href="/catalogo/?tema=ciencia#livros">Ciência e tecnologia</a></li></ul></nav></div>
-<div aria-label="Estante de livros em destaque" class="hero-shelf" role="group">
-<div class="hero-art composition">
-<span aria-hidden="true" class="axis"></span>
-<div class="shelf-stage">
-<a class="shelf-book" data-slot="0" href="/livros/ponto-e-linha-sobre-o-plano/">
-<img alt="Ponto e Linha sobre o Plano" class="hero-cover" fetchpriority="high" height="1160" src="/assets/capas/ponto-e-linha-sobre-o-plano.jpg" width="821"/>
-</a>
-<a class="shelf-book" href="/livros/do-espiritual-na-arte/" inert="">
-<img alt="Do Espiritual na Arte" height="1160" src="/assets/capas/do-espiritual-na-arte.jpg" width="773"/>
-</a>
-<a class="shelf-book" href="/livros/o-neoplasticismo/" inert="">
-<img alt="O Neoplasticismo" height="1160" src="/assets/capas/o-neoplasticismo.jpg" width="870"/>
-</a>
-<a class="shelf-book" href="/livros/a-nova-plastica-na-pintura/" inert="">
-<img alt="A Nova Plástica na Pintura" height="1160" src="/assets/capas/a-nova-plastica-na-pintura.jpg" width="726"/>
-</a>
-<a class="shelf-book" href="/livros/obras-suprematistas/" inert="">
-<img alt="Obras Suprematistas" height="1160" src="/assets/capas/obras-suprematistas.jpg" width="704"/>
-</a>
-</div>
-</div>
-<div class="shelf-footer">
-<p class="shelf-title">Ponto e Linha sobre o Plano</p>
-<div class="shelf-controls" hidden="">
-<button aria-label="Livro anterior" data-shelf-prev="" type="button">←</button>
-<button aria-label="Próximo livro" data-shelf-next="" type="button">→</button>
-<button class="shelf-toggle" data-shelf-toggle="" type="button">Pausar</button>
-</div>
-<span class="shelf-status" role="status"></span>
-</div>
-</div></div></section><section class="section" id="livros"><div class="wrap"><div class="section-head"><div><div class="kicker">Em destaque</div><h2>Livros para entrar na arte moderna por suas ideias.</h2></div><p>O catálogo reúne traduções e edições em português brasileiro, com atenção à leitura digital, às imagens históricas e ao contexto intelectual de cada obra.</p></div><div class="cover-grid"><a class="book-card" data-category="arte" href="/livros/ponto-e-linha-sobre-o-plano/"><div class="cover-wrap"><img alt="Capa de Ponto e Linha sobre o Plano" loading="lazy" src="/assets/capas/ponto-e-linha-sobre-o-plano.jpg"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>Ponto e Linha sobre o Plano</h3><div class="author">Wassily Kandinsky</div></div></a><a class="book-card" data-category="arte" href="/livros/do-espiritual-na-arte/"><div class="cover-wrap"><img alt="Capa de Do Espiritual na Arte" loading="lazy" src="/assets/capas/do-espiritual-na-arte.jpg?v=e1004dce"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>Do Espiritual na Arte</h3><div class="author">Wassily Kandinsky</div></div></a><a class="book-card" data-category="arte" href="/livros/o-neoplasticismo/"><div class="cover-wrap"><img alt="Capa de O Neoplasticismo" loading="lazy" src="/assets/capas/o-neoplasticismo.jpg"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>O Neoplasticismo</h3><div class="author">Piet Mondrian</div></div></a><a class="book-card" data-category="arte" href="/livros/a-nova-plastica-na-pintura/"><div class="cover-wrap"><img alt="Capa de A Nova Plástica na Pintura" loading="lazy" src="/assets/capas/a-nova-plastica-na-pintura.jpg"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>A Nova Plástica na Pintura</h3><div class="author">Piet Mondrian</div></div></a><a class="book-card" data-category="arte" href="/livros/obras-suprematistas/"><div class="cover-wrap"><img alt="Capa de Obras Suprematistas" loading="lazy" src="/assets/capas/obras-suprematistas.jpg"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>Obras Suprematistas</h3><div class="author">Kazimir Malevich</div></div></a></div></div></section>
-<section class="band"><div class="section"><div class="wrap"><div class="section-head"><div><div class="kicker">Posicionamento editorial</div><h2>Arte abstrata é o centro.</h2></div><p>Os termos técnicos aparecem onde devem: dentro de um percurso que começa por artistas, movimentos e ideias reconhecíveis.</p></div><div class="principles"><div class="principle"><b>Kandinsky &amp; Mondrian</b><p>Autores centrais para compreender a passagem da representação à abstração e a construção de uma nova linguagem visual.</p></div><div class="principle"><b>Bauhaus &amp; De Stijl</b><p>Arte, arquitetura, design e teoria reunidos em torno de movimentos que reorganizaram a cultura visual moderna.</p></div><div class="principle"><b>Estética &amp; teoria</b><p>Textos que aproximam criação, percepção e pensamento, sem reduzir o catálogo a um único movimento.</p></div></div><div class="actions"><a class="btn primary" href="/temas/arte-abstrata/">Explorar arte abstrata</a><a class="btn" href="/autores/wassily-kandinsky/">Wassily Kandinsky</a></div></div></div></section>
-<section class="section"><div class="wrap"><div class="section-head"><div><div class="kicker">Biblioteca de Arte e Estética Moderna</div><h2>Textos fundamentais da arte moderna.</h2></div><p>Da espiritualidade da cor ao suprematismo, do formalismo ao neoplasticismo: uma coleção para acompanhar a formação da arte moderna por seus próprios textos.</p></div><div class="cover-grid"><a class="book-card" data-category="arte" href="/livros/do-espiritual-na-arte/"><div class="cover-wrap"><img alt="Capa de Do Espiritual na Arte" loading="lazy" src="/assets/capas/do-espiritual-na-arte.jpg?v=e1004dce"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>Do Espiritual na Arte</h3><div class="author">Wassily Kandinsky</div></div></a><a class="book-card" data-category="arte" href="/livros/ponto-e-linha-sobre-o-plano/"><div class="cover-wrap"><img alt="Capa de Ponto e Linha sobre o Plano" loading="lazy" src="/assets/capas/ponto-e-linha-sobre-o-plano.jpg"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>Ponto e Linha sobre o Plano</h3><div class="author">Wassily Kandinsky</div></div></a><a class="book-card" data-category="arte" href="/livros/arte-como-experiencia/"><div class="cover-wrap"><img alt="Capa de Arte como Experiência" loading="lazy" src="/assets/capas/arte-como-experiencia.jpg"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>Arte como Experiência</h3><div class="author">John Dewey</div></div></a><a class="book-card" data-category="arte" href="/livros/o-neoplasticismo/"><div class="cover-wrap"><img alt="Capa de O Neoplasticismo" loading="lazy" src="/assets/capas/o-neoplasticismo.jpg"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>O Neoplasticismo</h3><div class="author">Piet Mondrian</div></div></a><a class="book-card" data-category="arte" href="/livros/a-nova-plastica-na-pintura/"><div class="cover-wrap"><img alt="Capa de A Nova Plástica na Pintura" loading="lazy" src="/assets/capas/a-nova-plastica-na-pintura.jpg"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>A Nova Plástica na Pintura</h3><div class="author">Piet Mondrian</div></div></a><a class="book-card" data-category="arte" href="/livros/visao-e-design/"><div class="cover-wrap"><img alt="Capa de Visão e Design" loading="lazy" src="/assets/capas/visao-e-design.jpg"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>Visão e Design</h3><div class="author">Roger Fry</div></div></a><a class="book-card" data-category="arte" href="/livros/realidade-natural-e-realidade-abstrata/"><div class="cover-wrap"><img alt="Capa de Realidade natural e realidade abstrata" loading="lazy" src="/assets/capas/realidade-natural-e-realidade-abstrata.jpg"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>Realidade natural e realidade abstrata</h3><div class="author">Piet Mondrian</div></div></a><a class="book-card" data-category="arte" href="/livros/o-cavaleiro-azul/"><div class="cover-wrap"><img alt="Capa de O Cavaleiro Azul" loading="lazy" src="/assets/capas/o-cavaleiro-azul.jpg"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>O Cavaleiro Azul</h3><div class="author">Wassily Kandinsky &amp; Franz Marc</div></div></a><a class="book-card" data-category="arte" href="/livros/obras-suprematistas/"><div class="cover-wrap"><img alt="Capa de Obras Suprematistas" loading="lazy" src="/assets/capas/obras-suprematistas.jpg"/></div><div class="meta"><div class="tagline">Arte e estética</div><h3>Obras Suprematistas</h3><div class="author">Kazimir Malevich</div></div></a></div><div class="actions"><a class="btn" href="colecoes/biblioteca-arte-estetica-moderna/">Ver a coleção</a></div></div></section>
-<section aria-labelledby="colecao-joana-darc" class="section">
-<div class="wrap collection-entry">
-<div class="section-head">
-<h2 id="colecao-joana-darc">Joana d’Arc</h2>
-<p>A biografia de Jules Michelet e os processos de condenação e reabilitação, em cinco e-books.</p>
-<a class="btn" href="/colecoes/joana-darc/">Ver a coleção Joana d’Arc</a>
-</div>
-<div class="cover-grid">
-<a class="book-card" href="/livros/joana-darc-jules-michelet/"><div class="cover-wrap"><img alt="" loading="lazy" src="/assets/capas/joana-darc-jules-michelet.jpg"/></div><div class="meta"><h3>Joana d’Arc</h3><div class="author">Jules Michelet</div></div></a>
-<a class="book-card" href="/livros/processo-de-condenacao-de-joana-darc-vol-1/"><div class="cover-wrap"><img alt="" loading="lazy" src="/assets/capas/processo-de-condenacao-de-joana-darc-vol-1.jpg"/></div><div class="meta"><h3>Processo de Condenação</h3><div class="author">Volume I</div></div></a>
-<a class="book-card" href="/livros/processo-de-reabilitacao-de-joana-darc-vol-1/"><div class="cover-wrap"><img alt="" loading="lazy" src="/assets/capas/processo-de-reabilitacao-de-joana-darc-vol-1.jpg"/></div><div class="meta"><h3>Processo de Reabilitação</h3><div class="author">Volume I</div></div></a>
-</div>
-</div>
-</section>
-<section aria-labelledby="biblioteca-franciscana" class="section">
-<div class="wrap collection-entry">
-<div class="section-head">
-<h2 id="biblioteca-franciscana">Biblioteca Franciscana</h2>
-<p>Explore os livros sobre São Francisco de Assis, de São Boaventura aos estudos de Paul Sabatier e Henry Thode.</p>
-<a class="btn" href="/colecoes/biblioteca-franciscana/">Ver a coleção franciscana</a>
-</div>
-<div class="cover-grid"><a class="book-card" href="/livros/legenda-maior-com-os-28-afrescos-de-giotto/"><div class="cover-wrap"><img alt="Capa de Legenda Maior (com os 28 afrescos de Giotto)" loading="lazy" src="/assets/capas/legenda-maior-com-os-28-afrescos-de-giotto.jpg"/></div><div class="meta"><h3>Legenda Maior</h3><div class="author">São Boaventura</div></div></a><a class="book-card" href="/livros/vida-de-sao-francisco-de-assis-vol-1/"><div class="cover-wrap"><img alt="Capa de Vida de São Francisco de Assis — Vol. 1" loading="lazy" src="/assets/capas/vida-de-sao-francisco-de-assis-vol-1.jpg"/></div><div class="meta"><h3>Vida de São Francisco de Assis</h3><div class="author">Paul Sabatier</div></div></a><a class="book-card" href="/livros/francisco-de-assis-e-os-comecos-da-arte-do-renascimento-na-italia-vol-1/"><div class="cover-wrap"><img alt="Capa de Francisco de Assis e os começos da arte do Renascimento na Itália — Vol. 1" loading="lazy" src="/assets/capas/francisco-de-assis-e-os-comecos-da-arte-do-renascimento-na-italia-vol-1.jpg"/></div><div class="meta"><h3>Francisco de Assis e o Renascimento</h3><div class="author">Henry Thode</div></div></a></div>
-</div>
-</section>
-<section class="section"><div class="wrap"><div class="section-head"><div><div class="kicker">Outras edições</div><h2>Filosofia, literatura e teosofia.</h2></div><p>Linhas complementares preservam outros projetos editoriais da casa sem diluir o foco principal em arte.</p></div><div class="cover-grid"><a class="book-card" data-category="teosofia" href="/livros/a-chave-para-a-teosofia/"><div class="cover-wrap"><img alt="Capa de A Chave para a Teosofia" loading="lazy" src="/assets/capas/a-chave-para-a-teosofia.jpg?v=37088231"/></div><div class="meta"><div class="tagline">Teosofia</div><h3>A Chave para a Teosofia</h3><div class="author">Helena Petrovna Blavatsky</div></div></a><a class="book-card" data-category="teosofia" href="/livros/glossario-teosofico/"><div class="cover-wrap"><img alt="Capa de Glossário Teosófico" loading="lazy" src="/assets/capas/glossario-teosofico.jpg?v=476dd173"/></div><div class="meta"><div class="tagline">Teosofia</div><h3>Glossário Teosófico</h3><div class="author">Helena Petrovna Blavatsky</div></div></a><a class="book-card" data-category="literatura" href="/livros/a-tempestade/"><div class="cover-wrap"><img alt="Capa de A Tempestade" loading="lazy" src="/assets/capas/a-tempestade.jpg"/></div><div class="meta"><div class="tagline">Literatura</div><h3>A Tempestade</h3><div class="author">William Shakespeare</div></div></a><a class="book-card" data-category="literatura" href="/livros/o-romance-de-tristao-e-isolda/"><div class="cover-wrap"><img alt="Capa de O Romance de Tristão e Isolda" loading="lazy" src="/assets/capas/o-romance-de-tristao-e-isolda.jpg"/></div><div class="meta"><div class="tagline">Literatura</div><h3>O Romance de Tristão e Isolda</h3><div class="author">Joseph Bédier</div></div></a><a class="book-card" data-category="filosofia" href="/livros/do-infinito-do-universo-e-dos-mundos/"><div class="cover-wrap"><img alt="Capa de Do Infinito, do Universo e dos Mundos" loading="lazy" src="/assets/capas/do-infinito-do-universo-e-dos-mundos.jpg?v=7a5b174f"/></div><div class="meta"><div class="tagline">Filosofia</div><h3>Do Infinito, do Universo e dos Mundos</h3><div class="author">Giordano Bruno</div></div></a><a class="book-card" data-category="filosofia" href="/livros/fundamentacao-da-metafisica-dos-costumes/"><div class="cover-wrap"><img alt="Capa de Fundamentação da Metafísica dos Costumes" loading="lazy" src="/assets/capas/fundamentacao-da-metafisica-dos-costumes.jpg?v=bd2098ef"/></div><div class="meta"><div class="tagline">Filosofia</div><h3>Fundamentação da Metafísica dos Costumes</h3><div class="author">Immanuel Kant</div></div></a><a class="book-card" data-category="literatura" href="/livros/abafi/"><div class="cover-wrap"><img alt="Capa de Abafi" loading="lazy" src="/assets/capas/abafi.jpg?v=06dbc59a"/></div><div class="meta"><div class="tagline">Literatura</div><h3>Abafi</h3><div class="author">Miklós Jósika</div></div></a></div></div></section></main><footer><div class="wrap footer-grid"><div><strong>Editora Lago Corumbá</strong><br/>Arte abstrata, estética e vanguardas modernas.</div><div class="footer-links"><a href="/catalogo/">Catálogo</a><a href="/sobre/">Sobre</a><a href="https://www.instagram.com/tiagosillos.art/" rel="noopener noreferrer" target="_blank">Instagram</a></div><div>© 2026 Editora Lago Corumbá</div></div></footer></body></html>
+    <section class="subjects section wrap" id="assuntos" aria-labelledby="subjects-title">
+      <h2 id="subjects-title">Explore por assunto</h2>
+      <nav aria-label="Assuntos da biblioteca"><ul class="topics"><li><a class="topic-card topic-literatura" href="#literatura" data-topic="literatura">
+      <div><b>Literatura</b><span>Clássicos, teatro e biografias</span></div>
+      <img src="capas/a-tempestade.jpg" alt="" loading="lazy" decoding="async">
+      <span class="topic-arrow" aria-hidden="true">↗</span>
+    </a></li><li><a class="topic-card topic-arte" href="#arte" data-topic="arte">
+      <div><b>Arte e estética</b><span>Pintura, vanguardas e teoria da arte</span></div>
+      <img src="capas/hilma-af-klint-para-impacientes.jpg" alt="" loading="lazy" decoding="async">
+      <span class="topic-arrow" aria-hidden="true">↗</span>
+    </a></li><li><a class="topic-card topic-filosofia" href="#filosofia" data-topic="filosofia">
+      <div><b>Filosofia</b><span>Kant, Bruno e o pensamento filosófico</span></div>
+      <img src="capas/do-infinito-do-universo-e-dos-mundos.jpg" alt="" loading="lazy" decoding="async">
+      <span class="topic-arrow" aria-hidden="true">↗</span>
+    </a></li><li><a class="topic-card topic-ciencia" href="#ciencia" data-topic="ciencia">
+      <div><b>Ciência e tecnologia</b><span>Invenções e escritos de Nikola Tesla</span></div>
+      <img src="capas/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-1.jpg?v=20261223" alt="" loading="lazy" decoding="async">
+      <span class="topic-arrow" aria-hidden="true">↗</span>
+    </a></li><li><a class="topic-card topic-teosofia" href="#teosofia" data-topic="teosofia">
+      <div><b>Teosofia</b><span>Tradições esotéricas e seus autores</span></div>
+      <img src="capas/a-chave-para-a-teosofia.jpg" alt="" loading="lazy" decoding="async">
+      <span class="topic-arrow" aria-hidden="true">↗</span>
+    </a></li><li><a class="topic-card topic-sonhos" href="#sonhos" data-topic="sonhos">
+      <div><b>Sonhos</b><span>O sono e o mundo onírico</span></div>
+      <img src="capas/estudos-sobre-os-sonhos.jpg" alt="" loading="lazy" decoding="async">
+      <span class="topic-arrow" aria-hidden="true">↗</span>
+    </a></li><li><a class="topic-card topic-psicologia" href="#psicologia" data-topic="psicologia">
+      <div><b>Psicologia e mente</b><span>Autossugestão e estudos da mente</span></div>
+      <img src="capas/o-dominio-de-si-mesmo-pela-autossugestao-consciente.jpg" alt="" loading="lazy" decoding="async">
+      <span class="topic-arrow" aria-hidden="true">↗</span>
+    </a></li><li><a class="topic-card topic-saude" href="#saude" data-topic="saude">
+      <div><b>Saúde e psicossomática</b><span>Corpo, mente e história da saúde</span></div>
+      <img src="capas/cartas-de-cura.jpg" alt="" loading="lazy" decoding="async">
+      <span class="topic-arrow" aria-hidden="true">↗</span>
+    </a></li><li><a class="topic-card topic-terra" href="#terra-plana-terra-oca" data-topic="terra-plana-terra-oca">
+      <div><b>Terra Plana e Terra Oca</b><span>Romances e cosmologias alternativas</span></div>
+      <img src="capas/o-deus-fumegante.jpg" alt="" loading="lazy" decoding="async">
+      <span class="topic-arrow" aria-hidden="true">↗</span>
+    </a></li><li><a class="topic-card topic-all" href="#estantes" data-topic="todos">
+      <div><b>Todos os livros</b><span>Catálogo completo</span></div>
+      <span class="topic-arrow" aria-hidden="true">↗</span>
+    </a></li></ul></nav>
+    </section>
+
+    <section class="library wrap" id="estantes" aria-labelledby="shelves-title">
+      <div class="library-heading">
+        <h2 id="shelves-title" tabindex="-1">Catálogo</h2>
+        <p id="library-status" role="status" hidden></p>
+      </div>
+      <div class="catalog-controls" role="search" aria-label="Buscar e organizar livros" hidden>
+        <div class="field search-field"><label for="book-search">Buscar livros</label><input id="book-search" type="search" placeholder="Título, autor ou assunto" autocomplete="off"></div>
+        <div class="field"><label for="subject-select">Assunto</label><select id="subject-select"><option value="">Todos os assuntos</option><option value="literatura">Literatura</option><option value="arte">Arte e estética</option><option value="filosofia">Filosofia</option><option value="ciencia">Ciência e tecnologia</option><option value="teosofia">Teosofia</option><option value="sonhos">Sonhos</option><option value="psicologia">Psicologia e estudos da mente</option><option value="saude">Saúde e psicossomática</option><option value="terra-plana-terra-oca">Terra Plana e Terra Oca</option></select></div>
+        <div class="field"><label for="sort-select">Ordem nas estantes</label><select id="sort-select"><option value="featured">Seleção editorial</option><option value="title">Título de A a Z</option></select></div>
+        <button type="button" id="clear-search" class="secondary" disabled>Limpar filtros</button>
+      </div>
+      <p id="empty" hidden>Nenhum livro encontrado. Tente outro título, autor ou assunto.</p>
+      <section class="shelf" id="literatura" aria-labelledby="literatura-title">
+      <header class="shelf-heading">
+        <h3 id="literatura-title">Literatura</h3>
+      </header>
+
+      <ul id="literatura-books" class="books">
+        <li class="book" data-series="O Conde de Monte Cristo">
+          <a href="/livros/o-conde-de-monte-cristo-volume-i/">
+            <span class="cover"><img src="capas/o-conde-de-monte-cristo-volume-i.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Conde de Monte Cristo, Volume I</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="O Conde de Monte Cristo">
+          <a href="/livros/o-conde-de-monte-cristo-volume-ii/">
+            <span class="cover"><img src="capas/o-conde-de-monte-cristo-volume-ii.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Conde de Monte Cristo, Volume II</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="O Conde de Monte Cristo">
+          <a href="/livros/o-conde-de-monte-cristo-volume-iii/">
+            <span class="cover"><img src="capas/o-conde-de-monte-cristo-volume-iii.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Conde de Monte Cristo, Volume III</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="O Conde de Monte Cristo">
+          <a href="/livros/o-conde-de-monte-cristo-volume-iv/">
+            <span class="cover"><img src="capas/o-conde-de-monte-cristo-volume-iv.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Conde de Monte Cristo, Volume IV</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+
+        <li class="book" data-series="">
+          <a href="/livros/a-tempestade/">
+            <span class="cover"><img src="capas/a-tempestade.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Tempestade</span>
+            <span class="author">William Shakespeare</span>
+          </a>
+        </li><li class="book" data-series="">
+          <a href="/livros/o-romance-de-tristao-e-isolda/">
+            <span class="cover"><img src="capas/o-romance-de-tristao-e-isolda.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Romance de Tristão e Isolda</span>
+            <span class="author">Joseph Bédier</span>
+          </a>
+        </li><li class="book" data-series="">
+          <a href="/livros/abafi/">
+            <span class="cover"><img src="capas/abafi.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Abafi</span>
+            <span class="author">Miklós Jósika</span>
+          </a>
+        </li><li class="book" data-series="Vida de São Francisco de Assis (Paul Sabatier)">
+          <a href="/livros/vida-de-sao-francisco-de-assis-vol-1/">
+            <span class="cover"><img src="capas/vida-de-sao-francisco-de-assis-vol-1.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Vida de São Francisco de Assis — Vol. 1</span>
+            <span class="author">Paul Sabatier</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca Franciscana">
+          <a href="/livros/as-nupcias-de-sao-francisco-com-a-senhora-pobreza-sacrum-commercium/">
+            <span class="cover"><img src="capas/as-nupcias-de-sao-francisco-com-a-senhora-pobreza-sacrum-commercium.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">As Núpcias de São Francisco com a Senhora Pobreza (Sacrum Commercium)</span>
+            <span class="author">Anônimo</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca Franciscana">
+          <a href="/livros/legenda-maior-com-os-28-afrescos-de-giotto/">
+            <span class="cover"><img src="capas/legenda-maior-com-os-28-afrescos-de-giotto.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Legenda Maior (com os 28 afrescos de Giotto)</span>
+            <span class="author">São Boaventura</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca Franciscana">
+          <a href="/livros/espelho-da-perfeicao/">
+            <span class="cover"><img src="capas/espelho-da-perfeicao.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Espelho da Perfeição</span>
+            <span class="author">Frei Leão</span>
+          </a>
+        </li><li class="book" data-series="Vida de São Francisco de Assis (Paul Sabatier)">
+          <a href="/livros/vida-de-sao-francisco-de-assis-vol-2/">
+            <span class="cover"><img src="capas/vida-de-sao-francisco-de-assis-vol-2.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Vida de São Francisco de Assis — Vol. 2</span>
+            <span class="author">Paul Sabatier</span>
+          </a>
+        </li><li class="book" data-series="Vida de São Francisco de Assis (Paul Sabatier)">
+          <a href="/livros/vida-de-sao-francisco-de-assis-vol-3/">
+            <span class="cover"><img src="capas/vida-de-sao-francisco-de-assis-vol-3.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Vida de São Francisco de Assis — Vol. 3</span>
+            <span class="author">Paul Sabatier</span>
+          </a>
+        </li><li class="book" data-series="Joana d’Arc">
+          <a href="/livros/joana-darc-jules-michelet/">
+            <span class="cover"><img src="capas/joana-darc-jules-michelet.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Joana d’Arc</span>
+            <span class="author">Jules Michelet</span>
+          </a>
+        </li><li class="book" data-series="Processo de Condenação de Joana d’Arc">
+          <a href="/livros/processo-de-condenacao-de-joana-darc-vol-1/">
+            <span class="cover"><img src="capas/processo-de-condenacao-de-joana-darc-vol-1.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Processo de Condenação de Joana d’Arc — Volume I</span>
+            <span class="author">Pierre Champion</span>
+          </a>
+        </li><li class="book" data-series="Processo de Condenação de Joana d’Arc">
+          <a href="/livros/processo-de-condenacao-de-joana-darc-vol-2/">
+            <span class="cover"><img src="capas/processo-de-condenacao-de-joana-darc-vol-2.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Processo de Condenação de Joana d’Arc — Volume II</span>
+            <span class="author">Pierre Champion</span>
+          </a>
+        </li><li class="book" data-series="Processo de Reabilitação de Joana d’Arc">
+          <a href="/livros/processo-de-reabilitacao-de-joana-darc-vol-1/">
+            <span class="cover"><img src="capas/processo-de-reabilitacao-de-joana-darc-vol-1.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Processo de Reabilitação de Joana d’Arc — Volume I</span>
+            <span class="author">Joseph Fabre</span>
+          </a>
+        </li><li class="book" data-series="Processo de Reabilitação de Joana d’Arc">
+          <a href="/livros/processo-de-reabilitacao-de-joana-darc-vol-2/">
+            <span class="cover"><img src="capas/processo-de-reabilitacao-de-joana-darc-vol-2.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Processo de Reabilitação de Joana d’Arc — Volume II</span>
+            <span class="author">Joseph Fabre</span>
+          </a>
+        </li>
+        <li class="book" data-series="Os Três Mosqueteiros">
+          <a href="/livros/os-tres-mosqueteiros-volume-i/">
+            <span class="cover"><img src="capas/os-tres-mosqueteiros-volume-i.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Os Três Mosqueteiros, Volume I</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="Os Três Mosqueteiros">
+          <a href="/livros/os-tres-mosqueteiros-volume-ii/">
+            <span class="cover"><img src="capas/os-tres-mosqueteiros-volume-ii.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Os Três Mosqueteiros, Volume II</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="Vinte Anos Depois">
+          <a href="/livros/vinte-anos-depois-volume-i/">
+            <span class="cover"><img src="capas/vinte-anos-depois-volume-i.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Vinte Anos Depois, Volume I</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="Vinte Anos Depois">
+          <a href="/livros/vinte-anos-depois-volume-ii/">
+            <span class="cover"><img src="capas/vinte-anos-depois-volume-ii.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Vinte Anos Depois, Volume II</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="O Visconde de Bragelonne">
+          <a href="/livros/o-visconde-de-bragelonne-volume-i/">
+            <span class="cover"><img src="capas/o-visconde-de-bragelonne-volume-i.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Visconde de Bragelonne, Volume I</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="O Visconde de Bragelonne">
+          <a href="/livros/o-visconde-de-bragelonne-volume-ii/">
+            <span class="cover"><img src="capas/o-visconde-de-bragelonne-volume-ii.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Visconde de Bragelonne, Volume II</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="O Visconde de Bragelonne">
+          <a href="/livros/o-visconde-de-bragelonne-volume-iii/">
+            <span class="cover"><img src="capas/o-visconde-de-bragelonne-volume-iii.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Visconde de Bragelonne, Volume III</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="O Visconde de Bragelonne">
+          <a href="/livros/o-visconde-de-bragelonne-volume-iv/">
+            <span class="cover"><img src="capas/o-visconde-de-bragelonne-volume-iv.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Visconde de Bragelonne, Volume IV</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="A Rainha Margot">
+          <a href="/livros/a-rainha-margot-volume-i/">
+            <span class="cover"><img src="capas/a-rainha-margot-volume-i.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Rainha Margot, Volume I</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="A Rainha Margot">
+          <a href="/livros/a-rainha-margot-volume-ii/">
+            <span class="cover"><img src="capas/a-rainha-margot-volume-ii.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Rainha Margot, Volume II</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="A Dama de Monsoreau">
+          <a href="/livros/a-dama-de-monsoreau-volume-i/">
+            <span class="cover"><img src="capas/a-dama-de-monsoreau-volume-i.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Dama de Monsoreau, Volume I</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="A Dama de Monsoreau">
+          <a href="/livros/a-dama-de-monsoreau-volume-ii/">
+            <span class="cover"><img src="capas/a-dama-de-monsoreau-volume-ii.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Dama de Monsoreau, Volume II</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="A Dama de Monsoreau">
+          <a href="/livros/a-dama-de-monsoreau-volume-iii/">
+            <span class="cover"><img src="capas/a-dama-de-monsoreau-volume-iii.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Dama de Monsoreau, Volume III</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="Os Quarenta e Cinco">
+          <a href="/livros/os-quarenta-e-cinco-volume-i/">
+            <span class="cover"><img src="capas/os-quarenta-e-cinco-volume-i.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Os Quarenta e Cinco, Volume I</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="Os Quarenta e Cinco">
+          <a href="/livros/os-quarenta-e-cinco-volume-ii/">
+            <span class="cover"><img src="capas/os-quarenta-e-cinco-volume-ii.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Os Quarenta e Cinco, Volume II</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+        <li class="book" data-series="Os Quarenta e Cinco">
+          <a href="/livros/os-quarenta-e-cinco-volume-iii/">
+            <span class="cover"><img src="capas/os-quarenta-e-cinco-volume-iii.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Os Quarenta e Cinco, Volume III</span>
+            <span class="author">Alexandre Dumas</span>
+          </a>
+        </li>
+      </ul>
+      <button type="button" class="more" aria-controls="literatura-books" hidden>Ver estante completa</button>
+    </section><section class="shelf" id="arte" aria-labelledby="arte-title">
+      <header class="shelf-heading">
+        <h3 id="arte-title">Arte e estética</h3>
+      </header>
+      <div class="art-filters" role="group" aria-label="Recortes de Arte e estética" hidden><button type="button" data-art-series="Biblioteca de Arte e Estética Moderna" aria-pressed="false">Arte moderna</button><button type="button" data-art-series="E-books para Impacientes" aria-pressed="false">Para Impacientes</button><button type="button" data-art-series="Tratado da Pintura de Leonardo da Vinci" aria-pressed="false">Leonardo da Vinci</button><button type="button" data-art-series="Francisco de Assis e a Arte do Renascimento (Henry Thode)" aria-pressed="false">Renascimento</button></div>
+      <ul id="arte-books" class="books">
+        <li class="book" data-series="">
+          <a href="/livros/a-notacao-das-cores/">
+            <span class="cover"><img src="capas/a-notacao-das-cores.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Notação das Cores</span>
+            <span class="author">Albert H. Munsell</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/problemas-da-cor/">
+            <span class="cover"><img src="capas/problemas-da-cor.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Problemas da Cor</span>
+            <span class="author">Emily Noyes Vanderpoel</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/dicionario-das-cores/">
+            <span class="cover"><img src="capas/dicionario-das-cores.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Dicionário das Cores</span>
+            <span class="author">Robert Ridgway</span>
+          </a>
+        </li>
+        <li class="book" data-series="Tratado da Pintura de Leonardo da Vinci">
+          <a href="/livros/tratado-da-pintura-livro-3/">
+            <span class="cover"><img src="capas/tratado-da-pintura-livro-3.jpg?v=20261230" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Tratado da Pintura – Livro 3</span>
+            <span class="author">Leonardo da Vinci</span>
+          </a>
+        </li>
+
+        <li class="book" data-series="Biblioteca de Arte e Estética Moderna">
+          <a href="/livros/ponto-e-linha-sobre-o-plano/">
+            <span class="cover"><img src="capas/ponto-e-linha-sobre-o-plano.jpg?v=20261229" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Ponto e Linha sobre o Plano</span>
+            <span class="author">Wassily Kandinsky</span>
+          </a>
+        </li><li class="book" data-series="E-books para Impacientes">
+          <a href="/livros/hilma-af-klint-para-impacientes/">
+            <span class="cover"><img src="capas/hilma-af-klint-para-impacientes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Hilma af Klint para Impacientes</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li><li class="book" data-series="Tratado da Pintura de Leonardo da Vinci">
+          <a href="/livros/tratado-da-pintura-livro-1/">
+            <span class="cover"><img src="capas/tratado-da-pintura-livro-1.jpg?v=20261230" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Tratado da Pintura — Livro 1</span>
+            <span class="author">Leonardo da Vinci</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Arte e Estética Moderna">
+          <a href="/livros/arte-como-experiencia/">
+            <span class="cover"><img src="capas/arte-como-experiencia.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Arte como Experiência</span>
+            <span class="author">John Dewey</span>
+          </a>
+        </li><li class="book" data-series="E-books para Impacientes">
+          <a href="/livros/basquiat-para-impacientes/">
+            <span class="cover"><img src="capas/basquiat-para-impacientes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Basquiat para Impacientes</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Arte e Estética Moderna">
+          <a href="/livros/obras-suprematistas/">
+            <span class="cover"><img src="capas/obras-suprematistas.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Obras Suprematistas</span>
+            <span class="author">Kazimir Malevich</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Arte e Estética Moderna">
+          <a href="/livros/do-espiritual-na-arte/">
+            <span class="cover"><img src="capas/do-espiritual-na-arte.jpg?v=20261229" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Do Espiritual na Arte</span>
+            <span class="author">Wassily Kandinsky</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Arte e Estética Moderna">
+          <a href="/livros/principios-da-arte-neoplastica/">
+            <span class="cover"><img src="capas/principios-da-arte-neoplastica.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Princípios da Arte Neoplástica</span>
+            <span class="author">Theo van Doesburg</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Arte e Estética Moderna">
+          <a href="/livros/o-cavaleiro-azul/">
+            <span class="cover"><img src="capas/o-cavaleiro-azul.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Cavaleiro Azul</span>
+            <span class="author">Wassily Kandinsky &amp; Franz Marc</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Arte e Estética Moderna">
+          <a href="/livros/realidade-natural-e-realidade-abstrata/">
+            <span class="cover"><img src="capas/realidade-natural-e-realidade-abstrata.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Realidade natural e realidade abstrata</span>
+            <span class="author">Piet Mondrian</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Arte e Estética Moderna">
+          <a href="/livros/a-nova-plastica-na-pintura/">
+            <span class="cover"><img src="capas/a-nova-plastica-na-pintura.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Nova Plástica na Pintura</span>
+            <span class="author">Piet Mondrian</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Arte e Estética Moderna">
+          <a href="/livros/visao-e-design/">
+            <span class="cover"><img src="capas/visao-e-design.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Visão e Design</span>
+            <span class="author">Roger Fry</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Arte e Estética Moderna">
+          <a href="/livros/o-neoplasticismo/">
+            <span class="cover"><img src="capas/o-neoplasticismo.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Neoplasticismo</span>
+            <span class="author">Piet Mondrian</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Arte e Estética Moderna">
+          <a href="/livros/bauhausbucher/">
+            <span class="cover"><img src="capas/bauhausbucher.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Bauhausbücher: os 14 livros da Bauhaus</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li><li class="book" data-series="E-books para Impacientes">
+          <a href="/livros/kandinsky-para-impacientes/">
+            <span class="cover"><img src="capas/kandinsky-para-impacientes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Kandinsky para Impacientes</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li><li class="book" data-series="E-books para Impacientes">
+          <a href="/livros/mondrian-para-impacientes/">
+            <span class="cover"><img src="capas/mondrian-para-impacientes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Mondrian para Impacientes</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li><li class="book" data-series="E-books para Impacientes">
+          <a href="/livros/nascimento-da-arte-abstrata-para-impacientes/">
+            <span class="cover"><img src="capas/nascimento-da-arte-abstrata-para-impacientes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Nascimento da Arte Abstrata para Impacientes</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li><li class="book" data-series="E-books para Impacientes">
+          <a href="/livros/picasso-para-impacientes/">
+            <span class="cover"><img src="capas/picasso-para-impacientes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Picasso para Impacientes</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li><li class="book" data-series="E-books para Impacientes">
+          <a href="/livros/gaudi-para-impacientes/">
+            <span class="cover"><img src="capas/gaudi-para-impacientes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Gaudí para Impacientes</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li><li class="book" data-series="E-books para Impacientes">
+          <a href="/livros/dali-para-impacientes/">
+            <span class="cover"><img src="capas/dali-para-impacientes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Dalí para Impacientes</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Arte e Estética Moderna">
+          <a href="/livros/pintura-fotografia-filme/">
+            <span class="cover"><img src="capas/pintura-fotografia-filme.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Pintura, Fotografia, Filme</span>
+            <span class="author">László Moholy-Nagy</span>
+          </a>
+        </li><li class="book" data-series="Tratado da Pintura de Leonardo da Vinci">
+          <a href="/livros/tratado-da-pintura-livro-2/">
+            <span class="cover"><img src="capas/tratado-da-pintura-livro-2.jpg?v=20261230" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Tratado da Pintura — Livro 2</span>
+            <span class="author">Leonardo da Vinci</span>
+          </a>
+        </li><li class="book" data-series="Tratado da Pintura de Leonardo da Vinci">
+          <a href="/livros/tratado-da-pintura-livro-4/">
+            <span class="cover"><img src="capas/tratado-da-pintura-livro-4.jpg?v=20261230" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Tratado da Pintura — Livro 4</span>
+            <span class="author">Leonardo da Vinci</span>
+          </a>
+        </li><li class="book" data-series="Tratado da Pintura de Leonardo da Vinci">
+          <a href="/livros/tratado-da-pintura-livro-5/">
+            <span class="cover"><img src="capas/tratado-da-pintura-livro-5.jpg?v=20261230" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Tratado da Pintura — Livro 5</span>
+            <span class="author">Leonardo da Vinci</span>
+          </a>
+        </li><li class="book" data-series="Francisco de Assis e a Arte do Renascimento (Henry Thode)">
+          <a href="/livros/francisco-de-assis-e-os-comecos-da-arte-do-renascimento-na-italia-vol-1/">
+            <span class="cover"><img src="capas/francisco-de-assis-e-os-comecos-da-arte-do-renascimento-na-italia-vol-1.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Francisco de Assis e os começos da arte do Renascimento na Itália — Vol. 1</span>
+            <span class="author">Henry Thode</span>
+          </a>
+        </li><li class="book" data-series="Francisco de Assis e a Arte do Renascimento (Henry Thode)">
+          <a href="/livros/francisco-de-assis-e-os-comecos-da-arte-do-renascimento-na-italia-vol-2/">
+            <span class="cover"><img src="capas/francisco-de-assis-e-os-comecos-da-arte-do-renascimento-na-italia-vol-2.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Francisco de Assis e os começos da arte do Renascimento na Itália — Vol. 2</span>
+            <span class="author">Henry Thode</span>
+          </a>
+        </li><li class="book" data-series="Francisco de Assis e a Arte do Renascimento (Henry Thode)">
+          <a href="/livros/francisco-de-assis-e-os-comecos-da-arte-do-renascimento-na-italia-vol-3/">
+            <span class="cover"><img src="capas/francisco-de-assis-e-os-comecos-da-arte-do-renascimento-na-italia-vol-3.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Francisco de Assis e os começos da arte do Renascimento na Itália — Vol. 3</span>
+            <span class="author">Henry Thode</span>
+          </a>
+        </li><li class="book" data-series="Francisco de Assis e a Arte do Renascimento (Henry Thode)">
+          <a href="/livros/francisco-de-assis-e-os-comecos-da-arte-do-renascimento-na-italia-vol-4/">
+            <span class="cover"><img src="capas/francisco-de-assis-e-os-comecos-da-arte-do-renascimento-na-italia-vol-4.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Francisco de Assis e os começos da arte do Renascimento na Itália — Vol. 4</span>
+            <span class="author">Henry Thode</span>
+          </a>
+        </li><li class="book" data-series="Francisco de Assis e a Arte do Renascimento (Henry Thode)">
+          <a href="/livros/francisco-de-assis-e-os-comecos-da-arte-do-renascimento-na-italia-vol-5/">
+            <span class="cover"><img src="capas/francisco-de-assis-e-os-comecos-da-arte-do-renascimento-na-italia-vol-5.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Francisco de Assis e os começos da arte do Renascimento na Itália — Vol. 5</span>
+            <span class="author">Henry Thode</span>
+          </a>
+        </li>
+        <li class="book" data-series="E-books para Impacientes">
+          <a href="/livros/la-naissance-de-lart-abstrait-pour-les-impatients/">
+            <span class="cover"><img src="capas/la-naissance-de-lart-abstrait-pour-les-impatients.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">La naissance de l’art abstrait pour les impatients</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li>
+        <li class="book" data-series="E-books para Impacientes">
+          <a href="/livros/hilma-af-klint-for-the-impatient/">
+            <span class="cover"><img src="capas/hilma-af-klint-for-the-impatient.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Hilma af Klint for the Impatient</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li>
+        <li class="book" data-series="E-books para Impacientes">
+          <a href="/livros/el-nacimiento-del-arte-abstracto-para-impacientes/">
+            <span class="cover"><img src="capas/el-nacimiento-del-arte-abstracto-para-impacientes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">El nacimiento del arte abstracto para impacientes</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li>
+      </ul>
+      <button type="button" class="more" aria-controls="arte-books" hidden>Ver estante completa</button>
+    </section><section class="shelf" id="filosofia" aria-labelledby="filosofia-title">
+      <header class="shelf-heading">
+        <h3 id="filosofia-title">Filosofia</h3>
+      </header>
+
+      <ul id="filosofia-books" class="books">
+        <li class="book" data-series="">
+          <a href="/livros/do-infinito-do-universo-e-dos-mundos/">
+            <span class="cover"><img src="capas/do-infinito-do-universo-e-dos-mundos.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Do Infinito, do Universo e dos Mundos</span>
+            <span class="author">Giordano Bruno</span>
+          </a>
+        </li><li class="book" data-series="">
+          <a href="/livros/o-caibalion/">
+            <span class="cover"><img src="capas/o-caibalion.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Caibalion</span>
+            <span class="author">Os Três Iniciados</span>
+          </a>
+        </li><li class="book" data-series="">
+          <a href="/livros/fundamentacao-da-metafisica-dos-costumes/">
+            <span class="cover"><img src="capas/fundamentacao-da-metafisica-dos-costumes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Fundamentação da Metafísica dos Costumes</span>
+            <span class="author">Immanuel Kant</span>
+          </a>
+        </li><li class="book" data-series="E-books para Impacientes">
+          <a href="/livros/antroposofia-para-impacientes/">
+            <span class="cover"><img src="capas/antroposofia-para-impacientes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Antroposofia para Impacientes</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca Kant">
+          <a href="/livros/observacoes-sobre-o-sentimento-do-belo-e-do-sublime/">
+            <span class="cover"><img src="capas/observacoes-sobre-o-sentimento-do-belo-e-do-sublime.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Observações sobre o Sentimento do Belo e do Sublime</span>
+            <span class="author">Immanuel Kant</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca Kant">
+          <a href="/livros/sonhos-de-um-visionario-explicados-por-sonhos-da-metafisica/">
+            <span class="cover"><img src="capas/sonhos-de-um-visionario-explicados-por-sonhos-da-metafisica.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Sonhos de um Visionário Explicados por Sonhos da Metafísica</span>
+            <span class="author">Immanuel Kant</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/del-infinito-el-universo-y-los-mundos/">
+            <span class="cover"><img src="capas/del-infinito-el-universo-y-los-mundos.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Del infinito: el universo y los mundos</span>
+            <span class="author">Giordano Bruno</span>
+          </a>
+        </li>
+      </ul>
+      <button type="button" class="more" aria-controls="filosofia-books" hidden>Ver estante completa</button>
+    </section><section class="shelf" id="ciencia" aria-labelledby="ciencia-title">
+      <header class="shelf-heading">
+        <h3 id="ciencia-title">Ciência e tecnologia</h3>
+      </header>
+
+      <ul id="ciencia-books" class="books">
+        <li class="book" data-series="">
+          <a href="/livros/minhas-invencoes/">
+            <span class="cover"><img src="capas/minhas-invencoes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Minhas Invenções</span>
+            <span class="author">Nikola Tesla</span>
+          </a>
+        </li>
+
+        <li class="book" data-series="As Invenções, Pesquisas e Escritos de Nikola Tesla">
+          <a href="/livros/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-1/">
+            <span class="cover"><img src="capas/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-1.jpg?v=20261223" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">As Invenções, Pesquisas e Escritos de Nikola Tesla — Volume 1</span>
+            <span class="author">Thomas Commerford Martin; Nikola Tesla</span>
+          </a>
+        </li><li class="book" data-series="Obras de Nikola Tesla">
+          <a href="/livros/o-problema-de-aumentar-a-energia-humana/">
+            <span class="cover"><img src="capas/o-problema-de-aumentar-a-energia-humana.jpg?v=20261223" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Problema de Aumentar a Energia Humana</span>
+            <span class="author">Nikola Tesla</span>
+          </a>
+        </li><li class="book" data-series="Obras de Nikola Tesla">
+          <a href="/livros/experiencias-com-correntes-alternadas-de-alto-potencial-e-alta-frequencia/">
+            <span class="cover"><img src="capas/experiencias-com-correntes-alternadas-de-alto-potencial-e-alta-frequencia.jpg?v=20261223" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Experiências com Correntes Alternadas de Alto Potencial e Alta Frequência</span>
+            <span class="author">Nikola Tesla</span>
+          </a>
+        </li><li class="book" data-series="As Invenções, Pesquisas e Escritos de Nikola Tesla">
+          <a href="/livros/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-2/">
+            <span class="cover"><img src="capas/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-2.jpg?v=20261223" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">As Invenções, Pesquisas e Escritos de Nikola Tesla — Volume 2</span>
+            <span class="author">Thomas Commerford Martin; Nikola Tesla</span>
+          </a>
+        </li><li class="book" data-series="As Invenções, Pesquisas e Escritos de Nikola Tesla">
+          <a href="/livros/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-3/">
+            <span class="cover"><img src="capas/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-3.jpg?v=20261223" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">As Invenções, Pesquisas e Escritos de Nikola Tesla — Volume 3</span>
+            <span class="author">Thomas Commerford Martin; Nikola Tesla</span>
+          </a>
+        </li><li class="book" data-series="As Invenções, Pesquisas e Escritos de Nikola Tesla">
+          <a href="/livros/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-4/">
+            <span class="cover"><img src="capas/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-4.jpg?v=20261223" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">As Invenções, Pesquisas e Escritos de Nikola Tesla — Volume 4</span>
+            <span class="author">Thomas Commerford Martin; Nikola Tesla</span>
+          </a>
+        </li>
+      </ul>
+      <button type="button" class="more" aria-controls="ciencia-books" hidden>Ver estante completa</button>
+    </section><section class="shelf" id="teosofia" aria-labelledby="teosofia-title">
+      <header class="shelf-heading">
+        <h3 id="teosofia-title">Teosofia</h3>
+      </header>
+
+      <ul id="teosofia-books" class="books">
+        <li class="book" data-series="">
+          <a href="/livros/a-chave-para-a-teosofia/">
+            <span class="cover"><img src="capas/a-chave-para-a-teosofia.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Chave para a Teosofia</span>
+            <span class="author">Helena Petrovna Blavatsky</span>
+          </a>
+        </li><li class="book" data-series="">
+          <a href="/livros/glossario-teosofico/">
+            <span class="cover"><img src="capas/glossario-teosofico.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Glossário Teosófico</span>
+            <span class="author">Helena Petrovna Blavatsky</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Tradição Esotérica">
+          <a href="/livros/as-vidas-de-alcyone-volume-i/">
+            <span class="cover"><img src="capas/as-vidas-de-alcyone-volume-i.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">As Vidas de Alcyone — Volume I</span>
+            <span class="author">Annie Besant e C. W. Leadbeater</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Tradição Esotérica">
+          <a href="/livros/as-vidas-de-alcyone-volume-ii/">
+            <span class="cover"><img src="capas/as-vidas-de-alcyone-volume-ii.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">As Vidas de Alcyone — Volume II</span>
+            <span class="author">Annie Besant e C. W. Leadbeater</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Tradição Esotérica">
+          <a href="/livros/amen-a-chave-do-universo/">
+            <span class="cover"><img src="capas/amen-a-chave-do-universo.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">AMEN, A Chave do Universo</span>
+            <span class="author">Leonard Bosman</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Tradição Esotérica">
+          <a href="/livros/instrucoes-e-ensinamentos-esotericos/">
+            <span class="cover"><img src="capas/instrucoes-e-ensinamentos-esotericos.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Instruções e Ensinamentos Esotéricos</span>
+            <span class="author">Helena P. Blavatsky</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Tradição Esotérica">
+          <a href="/livros/teosofia-para-impacientes/">
+            <span class="cover"><img src="capas/teosofia-para-impacientes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Teosofia para Impacientes</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Tradição Esotérica">
+          <a href="/livros/os-chakras/">
+            <span class="cover"><img src="capas/os-chakras.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Os Chakras</span>
+            <span class="author">C. W. Leadbeater</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Tradição Esotérica">
+          <a href="/livros/a-doutrina-secreta/">
+            <span class="cover"><img src="capas/a-doutrina-secreta.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Doutrina Secreta</span>
+            <span class="author">Helena P. Blavatsky</span>
+          </a>
+        </li><li class="book" data-series="">
+          <a href="/livros/a-doutrina-secreta-para-impacientes/">
+            <span class="cover"><img src="capas/a-doutrina-secreta-para-impacientes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Doutrina Secreta para Impacientes</span>
+            <span class="author">Tiago Sillos Padovani</span>
+          </a>
+        </li><li class="book" data-series="">
+          <a href="/livros/a-tabua-de-esmeralda/">
+            <span class="cover"><img src="capas/a-tabua-de-esmeralda.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Tábua de Esmeralda</span>
+            <span class="author">Hermes Trismegisto</span>
+          </a>
+        </li><li class="book" data-series="Corpus Hermeticum">
+          <a href="/livros/corpus-hermeticum-volume-1/">
+            <span class="cover"><img src="capas/corpus-hermeticum-volume-1.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Corpus Hermeticum — Volume 1</span>
+            <span class="author">Hermes Trismegisto</span>
+          </a>
+        </li><li class="book" data-series="Corpus Hermeticum">
+          <a href="/livros/corpus-hermeticum-volume-2/">
+            <span class="cover"><img src="capas/corpus-hermeticum-volume-2.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Corpus Hermeticum — Volume 2</span>
+            <span class="author">Hermes Trismegisto</span>
+          </a>
+        </li><li class="book" data-series="Corpus Hermeticum">
+          <a href="/livros/corpus-hermeticum-volume-3/">
+            <span class="cover"><img src="capas/corpus-hermeticum-volume-3.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Corpus Hermeticum — Volume 3</span>
+            <span class="author">Hermes Trismegisto</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca de Tradição Esotérica">
+          <a href="/livros/o-livro-dos-gigantes/">
+            <span class="cover"><img src="capas/o-livro-dos-gigantes.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Livro dos Gigantes</span>
+            <span class="author">Autoria desconhecida</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca Steiner">
+          <a href="/livros/o-cristianismo-como-fato-mistico-e-os-misterios-da-antiguidade/">
+            <span class="cover"><img src="capas/o-cristianismo-como-fato-mistico-e-os-misterios-da-antiguidade.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Cristianismo como Fato Místico e os Mistérios da Antiguidade</span>
+            <span class="author">Rudolf Steiner</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca Steiner">
+          <a href="/livros/os-graus-do-conhecimento-superior/">
+            <span class="cover"><img src="capas/os-graus-do-conhecimento-superior.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Os Graus do Conhecimento Superior</span>
+            <span class="author">Rudolf Steiner</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca Steiner">
+          <a href="/livros/a-cronica-do-akasha/">
+            <span class="cover"><img src="capas/a-cronica-do-akasha.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Crônica do Akasha</span>
+            <span class="author">Rudolf Steiner</span>
+          </a>
+        </li>
+      </ul>
+      <button type="button" class="more" aria-controls="teosofia-books" hidden>Ver estante completa</button>
+    </section><section class="shelf" id="sonhos" aria-labelledby="sonhos-title">
+      <header class="shelf-heading">
+        <h3 id="sonhos-title">Sonhos</h3>
+      </header>
+
+      <ul id="sonhos-books" class="books">
+        <li class="book" data-series="Biblioteca dos Sonhos">
+          <a href="/livros/estudos-sobre-os-sonhos/">
+            <span class="cover"><img src="capas/estudos-sobre-os-sonhos.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Estudos sobre os Sonhos</span>
+            <span class="author">Frederik van Eeden e Mary Arnold-Forster</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca dos Sonhos">
+          <a href="/livros/o-mundo-dos-sonhos/">
+            <span class="cover"><img src="capas/o-mundo-dos-sonhos.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Mundo dos Sonhos</span>
+            <span class="author">Havelock Ellis</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca dos Sonhos">
+          <a href="/livros/o-sono-e-os-sonhos/">
+            <span class="cover"><img src="capas/o-sono-e-os-sonhos.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Sono e os Sonhos</span>
+            <span class="author">Alfred Maury</span>
+          </a>
+        </li><li class="book" data-series="Biblioteca dos Sonhos">
+          <a href="/livros/os-sonhos-e-os-meios-de-dirigi-los/">
+            <span class="cover"><img src="capas/os-sonhos-e-os-meios-de-dirigi-los.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Os Sonhos e os Meios de Dirigi-los</span>
+            <span class="author">Hervey de Saint-Denys</span>
+          </a>
+        </li>
+      </ul>
+      <button type="button" class="more" aria-controls="sonhos-books" hidden>Ver estante completa</button>
+    </section><section class="shelf" id="psicologia" aria-labelledby="psicologia-title">
+      <header class="shelf-heading">
+        <h3 id="psicologia-title">Psicologia e estudos da mente</h3>
+      </header>
+
+      <ul id="psicologia-books" class="books">
+        <li class="book" data-series="">
+          <a href="/livros/o-poder-da-concentracao/">
+            <span class="cover"><img src="capas/o-poder-da-concentracao.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Poder da Concentração</span>
+            <span class="author">Theron Q. Dumont</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/influencia-mental-pratica/">
+            <span class="cover"><img src="capas/influencia-mental-pratica.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Influência Mental Prática</span>
+            <span class="author">William Walker Atkinson</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/a-lei-dos-fenomenos-psiquicos/">
+            <span class="cover"><img src="capas/a-lei-dos-fenomenos-psiquicos.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Lei dos Fenômenos Psíquicos</span>
+            <span class="author">Thomson Jay Hudson</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/o-livro-do-isso/">
+            <span class="cover"><img src="capas/o-livro-do-isso.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Livro do Isso</span>
+            <span class="author">Georg Groddeck</span>
+          </a>
+        </li>
+
+        <li class="book" data-series="">
+          <a href="/livros/o-dominio-de-si-mesmo-pela-autossugestao-consciente/">
+            <span class="cover"><img src="capas/o-dominio-de-si-mesmo-pela-autossugestao-consciente.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Domínio de Si Mesmo pela Autossugestão Consciente</span>
+            <span class="author">Émile Coué</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/o-sistema-da-chave-mestra/">
+            <span class="cover"><img src="capas/o-sistema-da-chave-mestra.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Sistema da Chave Mestra</span>
+            <span class="author">Charles F. Haanel</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/como-praticar-a-sugestao-e-a-autossugestao/">
+            <span class="cover"><img src="capas/como-praticar-a-sugestao-e-a-autossugestao.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Como Praticar a Sugestão e a Autossugestão</span>
+            <span class="author">Émile Coué</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/a-mente-mestra/">
+            <span class="cover"><img src="capas/a-mente-mestra.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Mente Mestra</span>
+            <span class="author">Theron Q. Dumont</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/o-poder-do-pensamento/">
+            <span class="cover"><img src="capas/o-poder-do-pensamento.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Poder do Pensamento</span>
+            <span class="author">Annie Besant</span>
+          </a>
+        </li>
+      </ul>
+      <button type="button" class="more" aria-controls="psicologia-books" hidden>Ver estante completa</button>
+    </section>
+    <section class="shelf" id="saude" aria-labelledby="saude-title">
+      <header class="shelf-heading"><h3 id="saude-title">Saúde e psicossomática</h3></header>
+      <ul id="saude-books" class="books">
+        <li class="book" data-series="">
+          <a href="/livros/cura-te-a-ti-mesmo/">
+            <span class="cover"><img src="capas/cura-te-a-ti-mesmo.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Cura-te a Ti Mesmo</span>
+            <span class="author">Edward Bach</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/uma-fisiologia-oculta/">
+            <span class="cover"><img src="capas/uma-fisiologia-oculta.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Uma Fisiologia Oculta</span>
+            <span class="author">Rudolf Steiner</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/volume-paramirum/">
+            <span class="cover"><img src="capas/volume-paramirum.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Volume Paramirum</span>
+            <span class="author">Paracelso</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/causas-e-curas/">
+            <span class="cover"><img src="capas/causas-e-curas.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Causas e Curas</span>
+            <span class="author">Hildegarda de Bingen</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/a-cura-mental/">
+            <span class="cover"><img src="capas/a-cura-mental.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Cura Mental</span>
+            <span class="author">Warren Felt Evans</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/os-doze-poderes-do-homem/">
+            <span class="cover"><img src="capas/os-doze-poderes-do-homem.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Os Doze Poderes do Homem</span>
+            <span class="author">Charles Fillmore</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/principios-ocultos-da-saude-e-da-cura/">
+            <span class="cover"><img src="capas/principios-ocultos-da-saude-e-da-cura.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Princípios Ocultos da Saúde e da Cura</span>
+            <span class="author">Max Heindel</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/cartas-de-cura/">
+            <span class="cover"><img src="capas/cartas-de-cura.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Cartas de Cura</span>
+            <span class="author">Myrtle Fillmore</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/o-classico-interno-do-imperador-amarelo/">
+            <span class="cover"><img src="capas/o-classico-interno-do-imperador-amarelo.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Clássico Interno do Imperador Amarelo</span>
+            <span class="author">Imperador Amarelo</span>
+          </a>
+        </li>
+        <li class="book" data-series="">
+          <a href="/livros/como-a-mente-cura/">
+            <span class="cover"><img src="capas/como-a-mente-cura.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Como a Mente Cura</span>
+            <span class="author">Silas P. Gray</span>
+          </a>
+        </li>
+
+      </ul>
+      <button type="button" class="more" aria-controls="saude-books" hidden>Ver estante completa</button>
+    </section>
+    <section class="shelf" id="terra-plana-terra-oca" aria-labelledby="terra-plana-terra-oca-title">
+      <header class="shelf-heading"><h3 id="terra-plana-terra-oca-title">Terra Plana e Terra Oca</h3></header>
+      <ul id="terra-plana-terra-oca-books" class="books">
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/sob-as-auroras/">
+            <span class="cover"><img src="capas/sob-as-auroras.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Sob as Auroras</span>
+            <span class="author">W. J. Shaw</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/thyra/">
+            <span class="cover"><img src="capas/thyra.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Thyra</span>
+            <span class="author">Robert Ames Bennet</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/cem-provas-de-que-a-terra-nao-e-um-globo/">
+            <span class="cover"><img src="capas/cem-provas-de-que-a-terra-nao-e-um-globo.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Cem Provas de que a Terra Não É um Globo</span>
+            <span class="author">William Carpenter</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/a-biblia-vem-do-ceu/">
+            <span class="cover"><img src="capas/a-biblia-vem-do-ceu.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Bíblia Vem do Céu?</span>
+            <span class="author">Alex Gleason</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/astronomia-zetetica/">
+            <span class="cover"><img src="capas/astronomia-zetetica.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Astronomia Zetética</span>
+            <span class="author">Lady Blount e Albert Smith</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/cosmogonia-zetetica/">
+            <span class="cover"><img src="capas/cosmogonia-zetetica.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Cosmogonia Zetética</span>
+            <span class="author">T. Winship</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/a-deusa-de-atvatabar/">
+            <span class="cover"><img src="capas/a-deusa-de-atvatabar.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A Deusa de Atvatabar</span>
+            <span class="author">William R. Bradshaw</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/a-republica-de-ferro/">
+            <span class="cover"><img src="capas/a-republica-de-ferro.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">A República de Ferro</span>
+            <span class="author">Richard Jameson Morgan</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/o-fantasma-dos-polos/">
+            <span class="cover"><img src="capas/o-fantasma-dos-polos.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Fantasma dos Polos</span>
+            <span class="author">William Reed</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/terra-firma/">
+            <span class="cover"><img src="capas/terra-firma.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Terra Firma</span>
+            <span class="author">David Wardlaw Scott</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/symzonia/">
+            <span class="cover"><img src="capas/symzonia.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Symzônia</span>
+            <span class="author">Capitão Adam Seaborn</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/uma-viagem-ao-interior-da-terra/">
+            <span class="cover"><img src="capas/uma-viagem-ao-interior-da-terra.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Uma Viagem ao Interior da Terra</span>
+            <span class="author">Marshall B. Gardner</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/mizora/">
+            <span class="cover"><img src="capas/mizora.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">Mizora</span>
+            <span class="author">Mary E. Bradley Lane</span>
+          </a>
+        </li>
+        <li class="book" data-series="Terra Plana e Terra Oca">
+          <a href="/livros/o-deus-fumegante/">
+            <span class="cover"><img src="capas/o-deus-fumegante.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="book-title">O Deus Fumegante</span>
+            <span class="author">Willis George Emerson</span>
+          </a>
+        </li>
+      </ul>
+      <button type="button" class="more" aria-controls="terra-plana-terra-oca-books" hidden>Ver estante completa</button>
+    </section>
+    </section>
+
+    <section class="collections section wrap" id="colecoes" aria-labelledby="collections-title">
+      <h2 id="collections-title">Coleções</h2>
+      <ul class="collection-grid"><li><a class="collection-card" href="/livros/o-conde-de-monte-cristo-volume-i/" data-collection="O Conde de Monte Cristo" data-label="O Conde de Monte Cristo">
+      <img src="capas/o-conde-de-monte-cristo-volume-i.jpg" alt="" loading="lazy"><span><b>O Conde de Monte Cristo</b><small>A tradução integral do romance de Alexandre Dumas.</small></span>
+    </a></li><li><a class="collection-card" href="/livros/do-espiritual-na-arte/" data-collection="Biblioteca de Arte e Estética Moderna" data-label="Biblioteca de Arte e Estética Moderna">
+      <img src="capas/do-espiritual-na-arte.jpg?v=20261229" alt="" loading="lazy"><span><b>Biblioteca de Arte e Estética Moderna</b><small>Textos de referência sobre arte moderna.</small></span>
+    </a></li><li><a class="collection-card" href="/livros/kandinsky-para-impacientes/" data-collection="E-books para Impacientes" data-label="Para Impacientes">
+      <img src="capas/kandinsky-para-impacientes.jpg" alt="" loading="lazy"><span><b>Para Impacientes</b><small>Introduções breves a artistas e ideias.</small></span>
+    </a></li><li><a class="collection-card" href="/livros/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-1/" data-collection="As Invenções, Pesquisas e Escritos de Nikola Tesla" data-label="Nikola Tesla">
+      <img src="capas/as-invencoes-pesquisas-e-escritos-de-nikola-tesla-volume-1.jpg?v=20261223" alt="" loading="lazy"><span><b>Nikola Tesla</b><small>Invenções, pesquisas e escritos.</small></span>
+    </a></li><li><a class="collection-card" href="/livros/estudos-sobre-os-sonhos/" data-collection="Biblioteca dos Sonhos" data-label="Biblioteca dos Sonhos">
+      <img src="capas/estudos-sobre-os-sonhos.jpg" alt="" loading="lazy"><span><b>Biblioteca dos Sonhos</b><small>Investigações sobre o sono e os sonhos.</small></span>
+    </a></li></ul>
+    </section>
+    <section class="amazon section wrap" id="amazon" aria-labelledby="amazon-title" aria-describedby="amazon-disclosure">
+      <div class="amazon-head">
+        <h2 id="amazon-title">Para ler no Kindle</h2>
+        <img src="disponivel-na-amazon.png" width="1500" height="228" alt="Disponível na Amazon">
+      </div>
+      <ul class="amazon-grid">
+        <li><a class="amazon-card amazon-device amazon-paperwhite" href="https://www.amazon.com.br/dp/B0GV5VHTL6?tag=tiagosillosar-20" rel="sponsored" aria-describedby="amazon-disclosure">
+          <span><b>Kindle Paperwhite</b><small>Tela de 7″ e luz ajustável</small></span>
+          <span class="amazon-cta">Ver na Amazon <span aria-hidden="true">↗</span></span>
+        </a></li>
+        <li><a class="amazon-card amazon-device amazon-colorsoft" href="https://www.amazon.com.br/dp/B0GV62167S?tag=tiagosillosar-20" rel="sponsored" aria-describedby="amazon-disclosure">
+          <span><b>Kindle Colorsoft</b><small>Tela colorida de 7″</small></span>
+          <span class="amazon-cta">Ver na Amazon <span aria-hidden="true">↗</span></span>
+        </a></li>
+        <li><a class="amazon-card" href="https://www.amazon.com.br/dp/B0H8YSZGMH?linkCode=ll2&amp;tag=tiagosillosar-20&amp;linkId=9d4c908e278df8b6d9001855141fedd8" rel="sponsored" aria-describedby="amazon-disclosure">
+          <img src="capas/ponto-e-linha-sobre-o-plano.jpg?v=20261229" alt="" loading="lazy">
+          <span><b>Ponto e Linha sobre o Plano</b><small>E-book de Wassily Kandinsky</small><span class="amazon-cta">Ver na Amazon <span aria-hidden="true">↗</span></span></span>
+        </a></li>
+        <li><a class="amazon-card" href="https://www.amazon.com.br/dp/B0H6QZNVRW?linkCode=ll2&amp;tag=tiagosillosar-20&amp;linkId=ddd21889503c8d93032cd459df2618f5" rel="sponsored" aria-describedby="amazon-disclosure">
+          <img src="capas/a-tempestade.jpg" alt="" loading="lazy">
+          <span><b>A Tempestade</b><small>E-book de William Shakespeare</small><span class="amazon-cta">Ver na Amazon <span aria-hidden="true">↗</span></span></span>
+        </a></li>
+      </ul>
+      <p class="kindle-disclosure" id="amazon-disclosure">Links de afiliado da Amazon.</p>
+    </section>
+    <section class="section wrap" id="sobre" aria-labelledby="sobre-title">
+      <h2 id="sobre-title">Sobre a editora</h2>
+      <p>A Editora Lago Corumbá publica clássicos, traduções e obras autorais em português. O catálogo reúne livros de arte e estética, literatura, filosofia e outras áreas.</p>
+      <p>Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas.</p>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <a href="/">Editora Lago Corumbá</a>
+    <small>Amazon e o logotipo da Amazon são marcas comerciais da Amazon.com, Inc. ou de suas afiliadas.</small>
+    <button type="button" id="snow-toggle" class="secondary" hidden>Pausar neve</button>
+  </footer>
+</body>
+</html>

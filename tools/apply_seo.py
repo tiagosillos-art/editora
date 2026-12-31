@@ -3,6 +3,10 @@ from bs4 import BeautifulSoup
 import json, re, html
 
 ROOT=Path(__file__).resolve().parent.parent
+# The library ships complete HTML and owns its canonical URLs and sitemap.
+# Keep the legacy generator for snapshots that still use the old catalogue.
+if (ROOT / 'vitrine.js').is_file() and (ROOT / 'biblioteca.js').is_file():
+    raise SystemExit(0)
 BASE='https://editoralagocorumba.com.br'
 INSTAGRAM='https://www.instagram.com/tiagosillos.art/'
 SITE='Editora Lago Corumbá'
